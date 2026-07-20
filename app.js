@@ -46,6 +46,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const audioBtn = document.getElementById('audio-btn');
   const audioIconPlay = document.getElementById('audio-icon-play');
   const audioIconMute = document.getElementById('audio-icon-mute');
+  
+  // Carousel elements
+  const slides = document.querySelectorAll('.carousel-slide');
+  const arrowPrev = document.querySelector('.carousel-arrow.prev');
+  const arrowNext = document.querySelector('.carousel-arrow.next');
+  const dotsContainer = document.querySelector('.carousel-dots');
 
   // --- Constants & Global States ---
   let isMuted = true;
