@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Have a Question For You... ❤️</title>
+  <meta name="description" content="A special proposal made just for you with love, music, and mini-games.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- Background Animated Particles -->
+  <canvas id="bg-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Floating Background Music Toggle -->
+  <div class="audio-controller">
+    <button class="audio-btn" id="audio-btn" aria-label="Toggle background music">
+      <svg id="audio-icon-play" viewBox="0 0 24 24">
+        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+      </svg>
+      <svg id="audio-icon-mute" viewBox="0 0 24 24" style="display: none;">
+        <path
+          d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6zm4.5 10c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 5.64v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Global Hidden Hearts Status Overlay (Shown only during Game 7) -->
+  <div id="hidden-hearts-status" class="hidden-hearts-bar">
+    <span>💝 Find the Hidden Hearts: <strong id="hearts-found-count">0</strong>/10</span>
+  </div>
+
+  <div class="app-container">
+
+    <!-- Hero / Header Section -->
+    <header>
+      <div class="romantic-intro">For my favorite person...</div>
+      <h1 class="hero-title">I Have a Very Important Question for You ❤️</h1>
+    </header>
+
+    <main style="width: 100%; z-index: 10;">
+
+      <!-- Main Core Section: Dashboard & Mini Games -->
+      <div id="main-portal">
+        <!-- Typewriter Message Card -->
+        <section class="message-card" id="message-card">
+          <div class="typewriter-text" id="message-text"></div>
+          <div class="heartbeat-icon-container">
+            <svg class="heartbeat-icon" viewBox="0 0 24 24">
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </div>
+        </section>
+
+        <!-- Love Challenge Dashboard Card -->
+        <section class="love-dashboard-card">
+          <div class="dashboard-header">
+            <h2>💖 Love Challenge Center</h2>
+            <div class="dashboard-progress-stats">
+              Completed: <strong id="dashboard-completed-txt">0</strong>/10 Games
+            </div>
+          </div>
+
+          <div class="dashboard-progress-container">
+            <div class="dashboard-progress-bar" id="dashboard-progress-bar"></div>
+            <div class="dashboard-progress-percentage" id="dashboard-progress-pct">Love Score: 0%</div>
+          </div>
+
+          <p class="dashboard-intro-text">
+            Complete all 10 challenges below to unlock the final date proposal. Click a game to start! 🌸
+          </p>
+
+          <!-- Launcher Grid of 10 Games -->
+          <div class="game-launcher-grid">
+            <div class="game-launcher-card" data-game="1">
+              <div class="game-card-icon">❤️</div>
+              <div class="game-card-title">Catch My Heart</div>
+              <div class="game-card-status status-play">Play</div>
+            </div>
+
+            <div class="game-launcher-card" data-game="2">
+              <div class="game-card-icon">💕</div>
+              <div class="game-card-title">Memory Match</div>
+              <div class="game-card-status status-play">Play</div>
+            </div>
+
+            <div class="game-launcher-card" data-game="3">
+              <div class="game-card-icon">💌</div>
+              <div class="game-card-title">Love Quiz</div>
+              <div class="game-card-status status-play">Play</div>
+            </div>
+
+            <div class="game-launcher-card" data-game="4">
+              <div class="game-card-icon">💖</div>
+              <div class="game-card-title">Heart Maze</div>
+              <div class="game-card-status status-play">Play</div>
+            </div>
+
+            <div class="game-launcher-card" data-game="5">
+              <div class="game-card-icon">🎡</div>
+              <div class="game-card-title">Date Wheel</div>
+              <div class="game-card-status status-play">Play</div>
+            </div>
+
+            <div class="game-launcher-card" data-game="6">
+              <div class="game-card-icon">🧩</div>
+              <div class="game-card-title">Love Puzzle</div>
+              <div class="game-card-status status-play">Play</div>
+            </div>
+
+            <div class="game-launcher-card" data-game="7">
+              <div class="game-card-icon">💝</div>
+              <div class="game-card-title">Hidden Hearts</div>
+              <div class="game-card-status status-play">Play</div>
+            </div>
+
+            <div class="game-launcher-card" data-game="8">
+              <div class="game-card-icon">🧸</div>
+              <div class="game-card-title">Feed Teddy</div>
+              <div class="game-card-status status-play">Play</div>
+            </div>
+
+            <div class="game-launcher-card" data-game="9">
+              <div class="game-card-icon">💘</div>
+              <div class="game-card-title">Love Meter</div>
+              <div class="game-card-status status-play">Play</div>
+            </div>
+
+            <div class="game-launcher-card" data-game="10">
+              <div class="game-card-icon">🎈</div>
+              <div class="game-card-title">Balloon Pop</div>
+              <div class="game-card-status status-play">Play</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Reasons Why I Like You Carousel Section -->
+        <section class="reasons-section">
+          <h2 class="reasons-title">Reasons Why I Like You ✨</h2>
+          <div class="carousel-container">
+            <!-- Slide 1 -->
+            <div class="carousel-slide active">
+              <span class="carousel-heart-icon">❤️</span>
+              <p class="carousel-text">"You make me laugh even when I'm having the hardest day."</p>
+            </div>
+            <!-- Slide 2 -->
+            <div class="carousel-slide">
+              <span class="carousel-heart-icon">💖</span>
+              <p class="carousel-text">"Your smile and warm hugs make me feel safer than anywhere else in the world."
+              </p>
+            </div>
+            <!-- Slide 3 -->
+            <div class="carousel-slide">
+              <span class="carousel-heart-icon">🌸</span>
+              <p class="carousel-text">"You are incredibly kind-hearted, thoughtful, and make me a better person every
+                day."</p>
+            </div>
+            <!-- Slide 4 -->
+            <div class="carousel-slide">
+              <span class="carousel-heart-icon">⭐️</span>
+              <p class="carousel-text">"I love how supportive you are of my dreams, and how we share the little quiet
+                moments together."</p>
+            </div>
+            <!-- Slide 5 -->
+            <div class="carousel-slide">
+              <span class="carousel-heart-icon">✨</span>
+              <p class="carousel-text">"You're not just my boyfriend, you are my absolute favorite adventure and best
+                friend."</p>
+            </div>
+          </div>
+
+          <!-- Carousel Controls -->
+          <div class="carousel-controls">
+            <button class="carousel-arrow prev" aria-label="Previous reason">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+              </svg>
+            </button>
+            <div class="carousel-dots"></div>
+            <button class="carousel-arrow next" aria-label="Next reason">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+              </svg>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Grand Finale Section (Initially Hidden) -->
+      <div id="finale-portal" style="display: none;">
+        <!-- Glowing card showing the proposal question -->
+        <section class="proposal-section">
+          <div class="proposal-card heartbeat-card" id="proposal-card">
+            <div class="finale-intro-message">You've completed every challenge... which means there's just one left.
+            </div>
+            <h2 style="font-size: 2.2rem; color: #ff7597;">❤️ Will You Go on a Date With Me? ❤️</h2>
+
+            <div class="buttons-container" id="buttons-container">
+              <button class="btn btn-yes" id="btn-yes">
+                <span>💖 YES!</span>
+              </button>
+              <button class="btn btn-no" id="btn-no">
+                <span>🙈 No</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Celebration & Date Planner Dashboard -->
+          <div class="celebration-section" id="celebration-section">
+            <div class="celebration-card">
+              <h2>YAY! I can't wait for our date! ❤️</h2>
+              <p class="celebration-subtitle">You've just made me the happiest person! Let's schedule it: ✨</p>
+
+              <div class="planner-form">
+                <div class="form-group">
+                  <label for="date-val">📅 Choose Date</label>
+                  <input type="date" class="form-input" id="date-val">
+                </div>
+                <div class="form-group">
+                  <label for="time-val">⏰ Choose Time</label>
+                  <input type="time" class="form-input" id="time-val">
+                </div>
+                <div class="form-group">
+                  <label for="location-val">📍 Date Location Idea</label>
+                  <input type="text" class="form-input" id="location-val" placeholder="Where should we go?">
+                </div>
+              </div>
+
+              <!-- Countdown Timer -->
+              <div class="countdown-container">
+                <h3 class="countdown-title" id="countdown-title">Countdown until our date:</h3>
+                <div class="countdown-grid">
+                  <div class="countdown-box">
+                    <div class="countdown-value" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                  </div>
+                  <div class="countdown-box">
+                    <div class="countdown-value" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                  </div>
+                  <div class="countdown-box">
+                    <div class="countdown-value" id="minutes">00</div>
+                    <div class="countdown-label">Mins</div>
+                  </div>
+                  <div class="countdown-box">
+                    <div class="countdown-value" id="seconds">00</div>
+                    <div class="countdown-label">Secs</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>Made with ❤️ just for you.</p>
+    </footer>
+
+  </div>
+
+  <!-- Game Modal Pop-up Overlay -->
+  <div id="game-modal" class="game-modal-overlay">
+    <div class="game-modal-content">
+      <button class="close-modal-btn" id="close-modal-btn" aria-label="Close Game">×</button>
+
+      <!-- Dynamic Title -->
+      <h3 id="game-modal-title" class="game-modal-title">Game Title</h3>
+
+      <!-- Active Game Playground Screen -->
+      <div id="game-play-area" class="game-play-area">
+        <!-- Injected Game content goes here -->
+      </div>
+
+      <!-- Success Message Wrapper (Initially Hidden) -->
+      <div id="game-success-banner" class="game-success-banner" style="display: none;">
+        <div class="success-heart-badge">💖</div>
+        <p id="game-success-msg" class="game-success-msg">Congratulations message!</p>
+        <button class="btn btn-yes" id="success-continue-btn" style="margin-top: 1rem;">
+          <span>Ok, Next Challenge! ✨</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
